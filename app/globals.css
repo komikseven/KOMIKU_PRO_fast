@@ -1,0 +1,404 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Google Fonts ── */
+
+@theme inline {
+  --font-heading: var(--font-inter);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ───────────────────────────────────────────
+   LIGHT MODE — KOMIKU PRO palette (navy + red/gold accent)
+─────────────────────────────────────────── */
+:root {
+  /* Background: cool off-white, never pure white */
+  --background:        #F6F7F9;
+  /* Surface (cards, panels) */
+  --card:              #FFFFFF;
+  --card-foreground:   #161B26;
+  --popover:           #FFFFFF;
+  --popover-foreground:#161B26;
+
+  /* Text: deep slate-navy, not black */
+  --foreground:        #161B26;
+
+  /* Primary: deep navy blue — strong, masculine, professional */
+  --primary:           #1C3A6B;
+  --primary-foreground:#FAFAFA;
+
+  /* Secondary: soft steel-blue tint */
+  --secondary:         #EAEEF5;
+  --secondary-foreground: #1C3A6B;
+
+  /* Muted: cool stone */
+  --muted:             #ECEEF1;
+  --muted-foreground:  #6B7280;
+
+  /* Accent: steel-blue whisper, with red brand accent reserved for highlights */
+  --accent:            #E3EAF5;
+  --accent-foreground: #1C3A6B;
+
+  /* Destructive */
+  --destructive:       oklch(0.577 0.245 27.325);
+
+  /* Border / input */
+  --border:            #E2E5EA;
+  --input:             #EBEDF1;
+  --ring:              #1C3A6B;
+
+  /* Charts */
+  --chart-1: #1C3A6B;
+  --chart-2: #D32B1E;
+  --chart-3: #E8B423;
+  --chart-4: #4D6EA8;
+  --chart-5: #2C4F8C;
+
+  /* Radius: slightly softer than before */
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar:                  #EAEEF5;
+  --sidebar-foreground:       #161B26;
+  --sidebar-primary:          #1C3A6B;
+  --sidebar-primary-foreground:#FAFAFA;
+  --sidebar-accent:           #E3E9F5;
+  --sidebar-accent-foreground:#1C3A6B;
+  --sidebar-border:           #E2E5EA;
+  --sidebar-ring:             #1C3A6B;
+
+  /* Brand accents (KOMIKU PRO logo colors) */
+  --brand-red:  #D32B1E;
+  --brand-gold: #E8B423;
+}
+
+/* ───────────────────────────────────────────
+   DARK MODE — deep navy, not pure black
+─────────────────────────────────────────── */
+.dark {
+  --background:        #11151D;
+  --card:              #181D27;
+  --card-foreground:   #ECEEF2;
+  --popover:           #181D27;
+  --popover-foreground:#ECEEF2;
+  --foreground:        #ECEEF2;
+  --primary:           #4D78C2;
+  --primary-foreground:#0B0E14;
+  --secondary:         #232A37;
+  --secondary-foreground:#C2CCE0;
+  --muted:             #232A37;
+  --muted-foreground:  #828DA0;
+  --accent:            #28324A;
+  --accent-foreground: #C2CCE0;
+  --destructive:       oklch(0.704 0.191 22.216);
+  --border:            rgba(255,255,255,0.08);
+  --input:             rgba(255,255,255,0.10);
+  --ring:              #4D78C2;
+  --chart-1: #4D78C2;
+  --chart-2: #E2483B;
+  --chart-3: #E8B423;
+  --chart-4: #6F93D0;
+  --chart-5: #2C4F8C;
+  --sidebar:                  #181D27;
+  --sidebar-foreground:       #ECEEF2;
+  --sidebar-primary:          #4D78C2;
+  --sidebar-primary-foreground:#0B0E14;
+  --sidebar-accent:           #28324A;
+  --sidebar-accent-foreground:#C2CCE0;
+  --sidebar-border:           rgba(255,255,255,0.08);
+  --sidebar-ring:             #4D78C2;
+
+  /* Brand accents (KOMIKU PRO logo colors) */
+  --brand-red:  #E2483B;
+  --brand-gold: #E8B423;
+}
+
+/* ───────────────────────────────────────────
+   BASE STYLES
+─────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+  }
+
+  /* Comfortable headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  /* Clean scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+  /* Selection */
+  ::selection {
+    background: #1C3A6B26;
+    color: var(--foreground);
+  }
+
+  /* Inputs */
+  input, textarea, select {
+    font-family: inherit;
+    letter-spacing: -0.01em;
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ───────────────────────────────────────────
+   UTILITY CLASSES
+─────────────────────────────────────────── */
+
+/* Soft card elevation */
+.card-soft {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.card-soft:hover {
+  box-shadow: 0 4px 16px -4px rgba(28, 58, 107, 0.12), 0 1px 4px -1px rgba(0,0,0,0.06);
+  border-color: rgba(28, 58, 107, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Badge */
+.badge-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+/* Section title accent */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 1.1em;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+/* Smooth button */
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.btn-primary:hover {
+  background: #14294D;
+  box-shadow: 0 2px 10px -2px rgba(28, 58, 107, 0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost:hover {
+  background: var(--accent);
+  color: var(--foreground);
+  border-color: rgba(28,58,107,0.2);
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--border) 50%,
+    var(--muted) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-md);
+}
+
+/* Header blur glass */
+.header-glass {
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  background: rgba(246, 247, 249, 0.88);
+  border-bottom: 1px solid var(--border);
+}
+.dark .header-glass {
+  background: rgba(17, 21, 29, 0.90);
+}
+
+/* Nav link active indicator */
+.nav-link-active {
+  color: var(--primary) !important;
+  font-weight: 600;
+}
+.nav-link-active::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+/* Search input */
+.search-input {
+  background: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.search-input::placeholder { color: var(--muted-foreground); }
+.search-input:focus {
+  outline: none;
+  background: var(--card);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(28, 58, 107, 0.12);
+}
+
+/* Pagination */
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.page-btn:hover:not(:disabled) {
+  border-color: rgba(28,58,107,0.35);
+  background: var(--accent);
+  color: var(--primary);
+}
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Reader page */
+.reader-page-container {
+  background: #0E0E10;
+  min-height: 100dvh;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
